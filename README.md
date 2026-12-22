@@ -1,68 +1,88 @@
-# Vanilla Neoplasm Extend (vne)
+# Vanilla Neoplasm Extend
 
-Vanilla neoplasm? Sounds delicious!
+**原版瘤液扩展** —— 基于 Erekir 的瘤液/生物主题内容扩展模组。
 
-项目简介
+---
 
-- 一个为 Mindustry 扩展“neoplasm / 瘤液”相关内容的 mod。目标是把原版瘤液主题扩展为更多玩法：新流体、新方块、新物品、新单位以及新的生产链与交互（例如合成氨、焚化、吸附等）。
-- 简短描述：  
-  "Do you think the original neoplasm solution, burned in a slag pool, is a too singular; Such biologically active materials should have other uses: as ammunition, synthesizing new materials, and even building their own biological armies... Please unleash your imagination to the fullest"
+## 简介
 
-关键元数据
+本模组在原版 Erekir 科技树基础上，延伸出一套以**瘤液（Neoplasm）**为核心的生物技术路线。  
+瘤液被定位为**有害副产物**与高风险资源：它能提供独特的单位、建筑与战术选择，但同时具有污染、减速与扩散特性，需要玩家谨慎处理。
 
-- 仓库：430230562/vanilla-neoplasm-extend  
-- 作者/维护者（mod.hjson 标注）：pardon  
-- 当前 mod 版本（mod.hjson）：0.32  
-- 最低 Mindustry 兼容版本：154  
-- 许可证：GNU GPL v3.0
+模组尽量保持与原版风格统一，并让新内容在推进原版地图的过程中逐步解锁。
 
-主要特性（非穷尽）
+---
 
-- 新流体：瘤液/静脉浆（venous plasma）、营养液（nutrient solution）、酸液（acid liquid）、氨气（ammonia）等。
-- 新物品：瘤蛋白块（Tumor Protein Block）、壳质（Chitin）、腐蚀性瘤块（Corrosive Tumor Block）、生物质钢（Biomass Steel）等。
-- 新方块/机器：吸附器、合成氨厂、激光焚化炉、涡轮泵、生物质钢导管/路由器/交叉桥、氧化物墙（吸附瘤液）等。
-- 新单位（示例）：Haploid、Diploid、Triploid、Ribosome、Lysosome、Trichocyst、Bomber、Cytoderm、Centrosome 等——各自具备吸收/留下瘤液、喷射酸液、牺牲攻击等特性。
-- 多语言翻译资源：包含 zh_CN、ja、ko、es、pt_BR/pt_PT 等 bundle 文件。
+## 主要特色
 
-快速安装
+### 资源与液体
+- **蚀凝瘤块**（Coagulant Ingot）
+- **氮化物**（Silicon Nitride）
+- **生物质钢**（Biomass Steel）
+- **蛋白质**、盐等中间产物
+- 液氨、氨气及相关处理链
+- 瘤液作为核心有害液体，具备减速、扩散等特性
 
-1. 下载发行包（release）或将本仓库打包为 mod：
-   - 如果仓库已有打包好的 .zip/.mod：下载并放入 Mindustry 的 mods 目录。
-2. 手动从源码打包（示例）：
-   - 在仓库根目录,确保 mod.hjson 位于根目录并包含所有资源后执行：
-     - Linux / macOS / Windows (Git Bash):
-       zip -r vne.zip . -x ".git/*"
-     - 把生成的 vne.zip 移动到 Mindustry/mods 文件夹中,或重命名为 vne.mod（按 Mindustry 习惯）。
-3. 启动 Mindustry,确认 mod 已加载。
+### 生产建筑
+- 孵化器、氨气厂、氮化炉、生物质冶炼相关建筑
+- 将瘤液作为**强制副产物**的生产设施（有机消化器、腐化培养罐等）
+- 液化、转化、多用炉等配套产线
 
-使用说明（游戏内）
+### 单位
+- 以瘤液/细胞为主题的生物单位线（单倍体、二倍体、三倍体等）
+- 辅助采矿/建造单位、自爆单位、支援与进攻单位
+- 部分单位具备感染、死亡释放瘤液等特殊机制
 
-- 在游戏的模组/内容浏览器中寻找 "Vanilla Neoplasm Extend" 或 vne 的内容。
-- 可在沙盒/多人对战/地图中使用新增方块、单位与流体。某些方块（如合成氨厂、激光焚化炉、吸附器）拥有特定交互与能源需求,请参照游戏内描述与工具提示。
+### 炮台与弹药
+- 模组原有炮台
+- 为原版部分炮台添加了：
+  - 氮化物弹药（穿甲、减速、分裂）
+  - 生物质钢弹药（高伤、破甲、强击退）
+  - 蚀凝瘤块弹药（减速 + 瘤液水洼）
+- 冻雨等主题炮台（液氨冷冻相关）
 
-开发与构建（面向贡献者）
+### 地图与进程
+- 新增扇区：Fumarole、Faultline、Sinkhole、Badland、Infection、Mesa 等
+- 科技树已调整为跟随原版 Erekir 推进节奏解锁，避免过早或过晚出现
 
-- 代码/资源组织：
-  - 文本国际化资源位于 bundles/*（bundle.properties 及各语种文件）。
-  - mod.hjson 包含 mod 元信息（name, displayName, minGameVersion, author, version 等）。
-- 本地构建要点：
-  - 保持 mod.hjson 在打包根目录。
-  - 所有 asset、bundle、content 文件需与原仓库结构一致。
-  - 打包时排除 .git 文件夹与不必要的开发文件。
-- 提交与 PR：
-  - Fork → 创建 feature/bugfix 分支 → 提交 → 发起 Pull Request。
-  - 在 PR 描述中说明变更目的、影响的 game content 与兼容性（尤其是 minGameVersion 变更）。
+---
 
-报告问题与反馈
+## 安装
 
-- 使用 GitHub Issues（仓库 Issues）提交 bug 报告、平衡建议或翻译修正,尽量提供重现步骤与日志截图。
+1. 安装 [Mindustry](https://github.com/Anuken/Mindustry)（建议使用较新版本）
+2. 将本模组的 `.zip` 或文件夹放入 Mindustry 的 `mods` 目录
+3. 启动游戏，在模组列表中启用 **Vanilla Neoplasm Extend**
 
-版权与许可证
+---
 
-- 本项目采用 GNU General Public License v3.0 (GPL-3.0)。参见 LICENSE 文件或仓库中的许可声明。
+## 注意事项
 
-致谢
+- 瘤液具有污染与减速效果，生产与战斗中请做好防护与处理。
+- 部分高级材料（氮化物、生物质钢、蚀凝瘤块）被设计为有价值的高级弹药与建筑材料，请合理规划产线。
+- 模组仍在维护与扩展中，部分内容（贴图、数值、新建筑）可能继续调整。
 
-- 作者/原始贡献者：pardon  
-- 灵感来源：Mindustry 社区与原版 neoplasm 内容。  
-- 翻译贡献：项目包含多语种 bundle 文件（中文/日文/韩文/西班牙语/葡萄牙语等）,感谢社区协助翻译。
+---
+
+## 兼容性
+
+- 主要面向 **Erekir** 战役与沙盒
+- 与原版内容尽量兼容，不大规模替换原有机制
+- 具体与其他大型模组的兼容情况需实测
+
+---
+
+## 致谢与维护
+
+原作者因故无法继续维护，目前由社区接手完善。  
+
+感谢原作者打下的基础，以及所有反馈问题与提出建议的玩家。
+
+---
+
+## 反馈
+
+如果你在游玩中遇到崩溃、数值明显不合理、或有内容建议，欢迎提交 Issue 或联系维护者。
+
+---
+
+**享受被瘤液浸透的 Erekir 吧。**
